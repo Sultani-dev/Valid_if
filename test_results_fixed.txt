@@ -1,0 +1,18 @@
+PASS T1 Normal valid task  -> "ok"
+PASS T2 Boundary: title 3 chars  -> "ok"
+PASS T3 Boundary: title 61 chars  -> ["Title must be 3-60 characters."]
+PASS T4 Boundary: due date = today  -> "ok"
+PASS T5 Invalid: empty/space title  -> ["Title is required."]
+PASS T6 Invalid: past due date  -> ["Due date cannot be in the past."]
+PASS T7 Invalid: impossible date 2026-02-30  -> ["Due date must be a real date in YYYY-MM-DD format."]
+PASS T8 Repeated op: duplicate rejected  -> ["Duplicate task for the same due date."]
+PASS T9 Invalid: unknown priority  -> ["Priority must be Low, Medium or High."]
+PASS T10 Boundary: 21st task rejected  -> ["Task limit (20) reached."]
+PASS T11 Invalid: real-looking impossible date 2027-02-30  -> ["Due date must be a real date in YYYY-MM-DD format."]
+PASS T12 Invalid: wrong date format 12/5/2027  -> ["Due date must be a real date in YYYY-MM-DD format."]
+PASS T13 Invalid: non-text title (number)  -> ["Title must be text."]
+PASS T14 Boundary: far-future date 9999-12-31  -> ["Due date must be on or before 2036-12-31."]
+PASS T15 Invalid: null input (no crash)  -> ["Input must be an object."]
+PASS T16 Invalid: due date given as number 20270101  -> ["Due date must be a real date in YYYY-MM-DD format."]
+
+16/16 passed

@@ -1,4 +1,4 @@
-// core.js - validation + core logic (no DOM access). v1 baseline.
+// core.js - validation + core logic (no DOM access). v2 (after review fixes F1-F5).
 (function (root) {
   const PRIORITIES = ["Low", "Medium", "High"];
   const MAX_TASKS = 20;
@@ -14,6 +14,8 @@
   // ---- 1) Input validation ----
   function validateInput(input, tasks, today) {
     const errors = [];
+    // FIX F5: reject null/undefined/non-object input instead of throwing TypeError
+    if (input === null || typeof input !== "object") { return { title: "", errors: ["Input must be an object."] }; }
     // FIX F2: reject non-string input instead of throwing TypeError
     if (typeof input.title !== "string") { return { title: "", errors: ["Title must be text."] }; }
     const title = input.title.trim();

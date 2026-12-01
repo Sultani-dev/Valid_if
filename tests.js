@@ -18,6 +18,8 @@ const cases = [
   ["T12 Invalid: wrong date format 12/5/2027", () => addTask(mk("Slash fmt", "Low", "12/5/2027"), [], TODAY), r => !ok(r) && /YYYY-MM-DD/.test(r.errors.join())],
   ["T13 Invalid: non-text title (number)", () => addTask(mk(12345), [], TODAY), r => !ok(r)],
   ["T14 Boundary: far-future date 9999-12-31", () => addTask(mk("Far away", "Low", "9999-12-31"), [], TODAY), r => !ok(r)],
+  ["T15 Invalid: null input (no crash)", () => addTask(null, [], TODAY), r => !ok(r)],
+  ["T16 Invalid: due date given as number 20270101", () => addTask(mk("Number date", "Low", 20270101), [], TODAY), r => !ok(r)],
 ];
 let pass = 0;
 for (const [name, run, expect] of cases) {
